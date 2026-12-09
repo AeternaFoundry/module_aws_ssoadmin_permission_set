@@ -11,6 +11,8 @@ Optional:
     - session_duration
     - tags
     - tags_all
+    - timeouts (block):
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +24,9 @@ EOT
     session_duration = optional(string)
     tags             = optional(map(string))
     tags_all         = optional(map(string))
+    timeouts = optional(object({
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

@@ -9,5 +9,12 @@ resource "aws_ssoadmin_permission_set" "ssoadmin_permission_sets" {
   session_duration = each.value.session_duration
   tags             = each.value.tags
   tags_all         = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      update = timeouts.value.update
+    }
+  }
 }
 
